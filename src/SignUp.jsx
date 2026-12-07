@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './SignUp.css'
 import PersonalInfo from './PersonalInfo';
 import SignUpInfo from './SignUpInfo';
-import supabase from './supabase-client';
+
 
 const SignUp = () => {
   const [message, setMessage] = useState("");
@@ -35,6 +35,8 @@ const SignUp = () => {
        setFormData={setFormData}
        page={page}
        setPage={setPage}
+       message={message}       
+       setMessage={setMessage}
      />
     }
   }

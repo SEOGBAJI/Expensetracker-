@@ -1,15 +1,46 @@
 import React from 'react'
 import finance from "./Assets/personal-finance-45.png";
 import { Link } from 'react-router';
+import supabase from './supabase-client';
+import { useState } from 'react';
 
 
 
+const PersonalInfo = ({ formData, setFormData, setPage, message, setMessage }) => {
+const [loading, setLoading] = useState(false);
 
-const PersonalInfo = ({ formData, setFormData, setPage }) => {
+  
+const handleSignUp = async (e) => {
+  e.preventDefault()
+  setLoading(true);
+  setMessage("");
 
-  const handleSignUp = (e) => {
-    
+  const { data, error } = await supabase.auth.signUp({
+    email: formData.email,
+    password: formData.password,
+  }); 
+
+  if (error) {
+    setMessage(error.message);
+    setLoading(false);
+    return;
   }
+
+  const { error: insertError } = await supabase.from('Formdetails').insert({
+    User_id: data.user.id,
+    Fullname: formData.fullName,
+    Gender: formData.gender,
+    'Date-of-birth': formData.DOB,
+    Employment: formData.employment,
+  });
+  setLoading(false);
+  
+  if(insertError) {
+    setMessage(insertError.message);
+    return;
+  }
+  setMessage("account createe successfuly")
+}
 
   
   return (
@@ -23,7 +54,7 @@ const PersonalInfo = ({ formData, setFormData, setPage }) => {
             color: "#F4845F"
           }} 
           />
-       <form className="signup-form">
+       <form className="signup-form" onSubmit={handleSignUp}>
           <p style={{
             color: "#F4845F",
             marginBottom: "20px"
@@ -45,9 +76,10 @@ const PersonalInfo = ({ formData, setFormData, setPage }) => {
              onChange={(e) => 
               setFormData({ ...formData, employment: e.target.value })}
              >
-              <option value="option 1">Employed</option>
-              <option value="option 2">Unemployed</option>
-              <option value="option 3">Student</option>
+              <option value="">select employment status</option>
+              <option value="employed">Employed</option>
+              <option value="unemployed">Unemployed</option>
+              <option value="student">Student</option>
            </select>
            <label>GENDER</label>
            <select 
@@ -57,16 +89,26 @@ const PersonalInfo = ({ formData, setFormData, setPage }) => {
              onChange={(e) => 
               setFormData({ ...formData, gender: e.target.value })}
              >
-             <option value="option 1">male</option>
-             <option value="option 2">female</option>
-             <option value="option 3">rather not say</option>
+             <option value="">select your gender</option>
+             <option value="male">male</option>
+             <option value="female">female</option>
+             <option value="rather not say">rather not say</option>
            </select>
+           <p style={{
+              color: "red",
+              fontSize: "11px",
+              marginTop:  "5px"
+              }}
+           >
+             {message}
+           </p>
            <div className="form2-btns" style={{
             marginTop: "10px",
             display: "flex",
             gap: "3px"
            }}>
             <button
+              type="button"
               style={{fontSize: "11px"}}
               onClick={() => {
               setPage((currpage) => currpage - 1)}} 
@@ -74,8 +116,11 @@ const PersonalInfo = ({ formData, setFormData, setPage }) => {
               prev
             </button>
             <button
+              type="submit"
+              disabled={loading}
               style={{fontSize: "11px"}}
-            >signup</button>
+            >
+              {loading ? 'creating account...' : 'sign up'}</button>
            </div>
            <p style={{
               marginTop: "1rem",
