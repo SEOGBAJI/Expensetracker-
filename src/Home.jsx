@@ -14,10 +14,10 @@ import './Home.css'
           EXPENSETRACKER</h1>
         <div className="buttons">
           <Link to="/login">
-             <button>LOGIN</button>
+             <button className="home-btns">LOGIN</button>
           </Link>
           <Link to="/signup">
-            <button>SIGNUP</button>
+            <button className="home-btns">SIGNUP</button>
           </Link>
         </div>
       </header>
