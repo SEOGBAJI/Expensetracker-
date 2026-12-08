@@ -18,6 +18,7 @@ export const Transaction = () => {
             }}>
             Amount</label>
           <input
+           className="tran-input"
            id="amount"
            type="number" 
            placeholder="amount"
@@ -29,12 +30,21 @@ export const Transaction = () => {
              display: "block"
            }}>Source</label>
           <input
+            className="tran-input"
             id="source"
             type="text"
             placeholder="source"
             required
           />
-          <button className="t-btn">ADD</button>
+          <button className="t-btn" style={{
+            backgroundColor: '#f48454',
+            border: "none",
+            borderRadius: "4px",
+            color: "white"
+          }}
+          >
+            ADD
+          </button>
         </form>
         
         <form className="expense-form">
@@ -47,6 +57,7 @@ export const Transaction = () => {
             }}>
             Amount</label>
           <input
+           className="tran-input"
            id="amount"
            type="number" 
            placeholder="amount"
@@ -58,12 +69,21 @@ export const Transaction = () => {
                display: "block"
             }}>Use</label>
           <input
+            className="tran-input"
             id="use"
             type="text"
             placeholder="use"
             required
           />
-          <button className="t-btn">ADD</button>
+          <button className="t-btn" style={{
+            backgroundColor: '#f48454',
+            border: "none",
+            borderRadius: "4px",
+            color: "white"
+          }}
+          >
+            ADD
+          </button>
         </form>
       </section>
     </main>

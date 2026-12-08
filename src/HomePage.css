@@ -90,6 +90,10 @@ span {
   align-items: center;   
 }
 
+.tran-input::placeholder {
+   color: #F4845F;
+}
+
 .t-btn {
   width: 60%;
 }

@@ -1,7 +1,7 @@
-import React from 'react'
+
 import finance from "./Assets/personal-finance-45.png";
 import './Login.css'
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import supabase from './supabase-client';
 import { useState } from 'react';
 const Login = () => {
@@ -10,12 +10,14 @@ const [loginData, setLoginData] = useState({ email: '', password: '' });
 const [loading, setLoading] = useState(false);
 const [message, setMessage] = useState('');
 
+const navigate = useNavigate();
+
 const handleLogin = async (e) => {
   e.preventDefault();
   setLoading(true);
   setMessage("");
 
-  const { data, error } = await supabase.auth.signInWithPassword({
+  const { error } = await supabase.auth.signInWithPassword({
     email: loginData.email,
     password: loginData.password
   });
