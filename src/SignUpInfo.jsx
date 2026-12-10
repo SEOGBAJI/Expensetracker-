@@ -1,4 +1,4 @@
-import React from 'react'
+
 import finance from "./Assets/personal-finance-45.png";
 import { Link } from 'react-router';
 

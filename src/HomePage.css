@@ -65,7 +65,8 @@ span {
 }
 
 .income-form,
-.expense-form {
+.expense-form,
+.budget-form {
   border: 1px solid #F4845F;
   border-radius: 1rem;
   padding: 1rem;
@@ -74,6 +75,10 @@ span {
 .transaction-text {
   color: #F4845F;
   text-align: center;
+  color: black;
+  background: #F4845F;
+  padding: 0 5px;
+  border-radius: 5px;
 }
 
 .t-label {
@@ -83,7 +88,8 @@ span {
 }
 
 .income-form,
-.expense-form {
+.expense-form,
+.budget-form {
   display: flex;
   flex-direction: column;
   justify-content: center; 
@@ -96,6 +102,7 @@ span {
 
 .t-btn {
   width: 60%;
+  color: black;
 }
 
 .history {

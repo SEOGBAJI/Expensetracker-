@@ -39,7 +39,7 @@ const handleSignUp = async (e) => {
     setMessage(insertError.message);
     return;
   }
-  setMessage("account createe successfuly")
+  setMessage("account created successfuly")
 }
 
   
