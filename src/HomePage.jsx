@@ -6,10 +6,13 @@ import supabase from './supabase-client'
 import './HomePage.css'
 import Transaction from './Transaction';
 import History from './History';
+import { Chart as Chartjs } from 'chart.js/auto';
+import { Bar } from 'react-chartjs-2';
 
 const HomePage = () => {
   const [transactions, setTransactions] = useState([]);
   const [fullName, setFullName] = useState('');
+  const [refresh, setRefresh] = useState(0);
   const [transactionData, setTransactionData] = useState({
     amount: "",
     date: "",
@@ -38,7 +41,7 @@ const HomePage = () => {
 
 
    useEffect(() => {
-    const getTransactions = async () => {
+     const getTransactions = async () => {
     
     const {data, error } = await supabase
     .from('usertransaction')
@@ -51,9 +54,8 @@ const HomePage = () => {
     }
     setTransactions(data);
   }
-
-    getTransactions()
- }, []); 
+  getTransactions();
+ }, [refresh]); 
  
  const totalIncome = transactions
   .filter(transaction => transaction.type === 'income')
@@ -69,9 +71,39 @@ const HomePage = () => {
   .filter(transaction => transaction.type === 'budget')
   .reduce((total, transaction) => total + transaction.amount, 0);
 
+  const handleDelete = async (id) => {
+    const { error } = await supabase
+    .from('usertransaction')
+    .delete()
+    .eq('id', id);
+
+    if(error) {
+      console.log(error.message);
+      return;
+    }
+    setRefresh((r) => r + 1);
+  }
+
+  const monthNames = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+    const totals = {};
+    monthNames.forEach(month => {
+      totals[month] = 0;
+  })
+
+  transactions.forEach(t => {
+    const monthIndex = new Date(t.date).getMonth();
+    const monthName = monthNames[monthIndex];
+
+    if (t.type === "income") {
+      totals[monthName] += t.amount;
+    } else if (t.type === "expense") {
+     totals[monthName] -= t.amount; 
+    }
+  })
+
 
   return (
-    <main>
+    <main className="homepage-name">
       <header className="homeheader">
         <p style={{
            fontSize: "25px",
@@ -97,35 +129,53 @@ const HomePage = () => {
 
       <section className="numbersection">
         <h1>TOTAL BALANCE</h1>
-        <p style={{fontSize: "35px"}}>{totalBalance.toFixed(2)}</p>
+        <p style={{fontSize: "35px"}}>₦{totalBalance.toFixed(2)}</p>
         <div className="numbers">
           <p className="income">
              <span>
                <FontAwesomeIcon icon={faDownLong} className="icons" />
              </span>
-            INCOME<br /><span style={{fontSize: "30px"}}>{totalIncome.toFixed(2)}</span>
+            INCOME<br /><span style={{fontSize: "30px"}}>₦{totalIncome.toFixed(2)}</span>
           </p>
           <div className="divider"></div>
           <p className="expense">
             <span>
                <FontAwesomeIcon icon={faUpLong} className="icons" />
              </span>
-            EXPENSE<br /><span style={{fontSize: "30px"}}>{totalExpense.toFixed(2)}</span>
+            EXPENSE<br /><span style={{fontSize: "30px"}}> ₦{totalExpense.toFixed(2)}</span>
           </p>
           <div className="divider"></div>
           <p className="budget">
             <span>
                <FontAwesomeIcon icon={faMoneyBills} className="icons" />
              </span>
-            BUDGET<br /><span style={{fontSize: "30px"}}>{budget.toFixed(2)}</span>
+            BUDGET<br /><span style={{fontSize: "30px"}}>₦{budget.toFixed(2)}</span>
           </p>
         </div>
       </section>
       <Transaction
       transactionData={transactionData}
       setTransactionData={setTransactionData}
+      onSaved={() => setRefresh((r) => r + 1)}
        />
-      <History />
+      <History
+       transactions={transactions} 
+       handleDelete={handleDelete}     
+      />
+      <div className="barchart">
+        <Bar
+        data={{
+          labels: Object.keys(totals),
+          datasets: [
+            {
+              label: "My transaction record",
+              backgroundColor: "#f48454",
+              data: Object.values(totals),
+            },
+          ]
+        }}
+         />
+      </div>
     </main>
   )
 }

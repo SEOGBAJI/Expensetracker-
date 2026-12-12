@@ -22,8 +22,8 @@ import './Home.css'
         </div>
       </header>
       <div className="main-content">
-        <p className="main-text">KEEP TRACK OF YOUR SPENDING.<br />
-          KNOW WHERE AND WHEN EVERY<br /> PENNY GOES
+        <p className="main-text">KEEP TRACK OF YOUR<br /> SPENDING.<br />
+          KNOW WHERE AND WHEN<br /> EVERY PENNY GOES
         </p>
         <img 
           src={finance} 

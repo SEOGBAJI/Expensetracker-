@@ -2,7 +2,7 @@ import supabase from './supabase-client';
 import { useState } from 'react';
 
 
- const Transaction = ({ transactionData, setTransactionData }) => {
+ const Transaction = ({ transactionData, setTransactionData, onSaved }) => {
   const [message, setMessage] = useState("");
   const [loadingForm, setLoadingForm] = useState(''); 
   const emptyForm = { amount: "", use: "", date: "" };
@@ -42,6 +42,7 @@ import { useState } from 'react';
   }
   setMessage('Transaction added successfully');
   setTransactionData(emptyForm);
+  onSaved();
 
 }
 
@@ -68,6 +69,7 @@ const handleBudgetSubmit = async (e, type) => {
    return;
   }
   setMessage('Budget added successfully');
+
  }
 
  
@@ -173,7 +175,20 @@ const handleBudgetSubmit = async (e, type) => {
             placeholder="use"
             required
           />
-          c
+          <label htmlFor="date" className="t-label" 
+           style={{
+             color: "#f4845f",
+             display: "block"
+           }}>Date</label>
+          <input
+             value={expenseData.date}
+             onChange={(e) => 
+              setExpenseData({ ...expenseData, date: e.target.value })}
+            className="tran-input"
+            id="date"
+            type="date"
+            required
+          />
           <button className="t-btn" style={{
             backgroundColor: '#f48454',
             border: "none",

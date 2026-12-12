@@ -1,3 +1,7 @@
+.homepage-name {
+   font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
 .homeheader {
   display: flex;
   justify-content: space-between;
@@ -30,6 +34,7 @@
 .budget {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .icons {
@@ -127,6 +132,23 @@ span {
   margin-bottom: 1rem;
   background-color: #F4845F;
 }
+
+.history-span {
+  background-color: #F4845F;
+  color: black;
+  border-radius: 6px;
+  padding: 5px;
+  margin-bottom: 5px;
+  margin-left: 5px;
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.barchart {
+  margin: 1rem;
+  background-color: black;
+}
+
+
 
 @media (max-width: 500px) {
   .t-forms {
