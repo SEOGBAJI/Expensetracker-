@@ -9,6 +9,17 @@
   font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 
+.nameheader,
+.headerTitle {
+  font-size: 25px;
+  margin-left: 10px;
+  font-weight: 10px;
+  color: #F4845F;
+  background-color: black;
+  padding: 8px;
+  border-radius: 4px;
+}
+
 .numbersection {
   margin-top: 4rem;
   display: flex;
@@ -35,6 +46,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.digits {
+  font-size: 18px;
 }
 
 .icons {
@@ -141,6 +156,7 @@ span {
   margin-bottom: 5px;
   margin-left: 5px;
   font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  
 }
 
 .barchart {
@@ -151,6 +167,12 @@ span {
 
 
 @media (max-width: 500px) {
+  .nameheader,
+  .headerTitle {
+    padding: 4px;
+    font-size: 15px;
+  }
+  
   .t-forms {
     display: flex;
     flex-direction: column;
@@ -158,14 +180,24 @@ span {
   }
 
   .numbers {
-   width: 100%;
+   width: 100%
+  }
 
+  .digits {
+    font-size: 15px;
   }
 
   h1 {
-    font-size: 15px;
+   font-size: 15px;
   }
+
+  .history-span {
+    padding: 2px;
+  }
+
 }
+
+
 
 @media (min-width: 500px) and (max-width: 600px) {
     .numbers {

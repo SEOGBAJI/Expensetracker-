@@ -18,7 +18,7 @@
   justify-content: space-evenly;
 }
 
-img {
+.login-img {
   width: 400px;
   height: 500px;
 }
@@ -57,10 +57,9 @@ label {
     align-items: center;
   }
 
-  img {
+  .login-img {
     width: 200px;
     height: 250px;
-    margin-right: 3.6rem;
   }
 }
 

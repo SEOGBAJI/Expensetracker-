@@ -48,7 +48,7 @@
   font-size: 60px;
 }
 
-img {
+.home-img {
   width: 450px;
   height: 500px;
 }
@@ -96,7 +96,7 @@ img {
     font-size: 25px;
   }
 
-  img {
+  .home-img {
     margin-left: 3.5rem;
     width: 200px;
     height: 250px;

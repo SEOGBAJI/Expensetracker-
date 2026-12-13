@@ -17,13 +17,9 @@ const SignUpInfo = ({ formData, setFormData, setPage, message, setMessage }) => 
   return (
     <div className="step1">
          <img 
+          className="sign-img"
           src={finance}
-          alt="Personal finance" 
-          style={{
-            width: "400px",
-            height: "500px",
-            color: "#F4845F"
-          }} 
+          alt="Personal finance"
           />
          <form className="signup-form" onSubmit={handleNext}>
           <p style={{

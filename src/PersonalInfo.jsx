@@ -46,6 +46,7 @@ const handleSignUp = async (e) => {
   return (
     <div className="step2">
          <img 
+          className="sign-img"
           src={finance} 
           alt="Personal finance" 
           style={{

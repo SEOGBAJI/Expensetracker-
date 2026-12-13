@@ -40,13 +40,9 @@ const handleLogin = async (e) => {
       }}>EXPENSETRACKER</h1>
       <div className="login-form">
         <img 
+          className="login-img"
           src={finance} 
-          alt="Personal finance" 
-          style={{
-            width: "400px",
-            height: "500px",
-            color: "#F4845F"
-          }} 
+          alt="Personal finance"  
           />
         <form className="login-input" onSubmit={handleLogin}>
           <p style={{

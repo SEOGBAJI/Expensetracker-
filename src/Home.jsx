@@ -26,6 +26,7 @@ import './Home.css'
           KNOW WHERE AND WHEN<br /> EVERY PENNY GOES
         </p>
         <img 
+          className="home-img"
           src={finance} 
           alt="Personal finance" 
           style={{

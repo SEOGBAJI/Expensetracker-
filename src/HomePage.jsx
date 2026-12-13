@@ -6,7 +6,7 @@ import supabase from './supabase-client'
 import './HomePage.css'
 import Transaction from './Transaction';
 import History from './History';
-import { Chart as Chartjs } from 'chart.js/auto';
+import { Chart as chartjs } from 'chart.js/auto';
 import { Bar } from 'react-chartjs-2';
 
 const HomePage = () => {
@@ -105,25 +105,9 @@ const HomePage = () => {
   return (
     <main className="homepage-name">
       <header className="homeheader">
-        <p style={{
-           fontSize: "25px",
-           marginLeft: "10px",
-           fontWeight: "10px",
-           color: "#F4845F",
-           backgroundColor: "black",
-           padding: "8px",
-           borderRadius: "4px"
-        }}>
+        <p className="nameheader">
           WELCOME, {fullName}</p>
-        <p style={{
-           fontSize: "25px",
-           marginRight: "10px",
-           fontWeight: "10px",
-           color: "#F4845F",
-           backgroundColor: "black",
-           padding: "8px",
-           borderRadius: "4px"
-        }}>
+        <p className="headerTitle">
           EXPENSETRACKER</p>
       </header>
 
@@ -135,21 +119,22 @@ const HomePage = () => {
              <span>
                <FontAwesomeIcon icon={faDownLong} className="icons" />
              </span>
-            INCOME<br /><span style={{fontSize: "30px"}}>₦{totalIncome.toFixed(2)}</span>
+            INCOME<br /><span className="digits">₦{totalIncome.toFixed(2)}</span>
           </p>
           <div className="divider"></div>
           <p className="expense">
             <span>
                <FontAwesomeIcon icon={faUpLong} className="icons" />
              </span>
-            EXPENSE<br /><span style={{fontSize: "30px"}}> ₦{totalExpense.toFixed(2)}</span>
+            EXPENSE<br /><span className="digits">₦{totalExpense.toFixed(2)}</span>
           </p>
           <div className="divider"></div>
           <p className="budget">
             <span>
                <FontAwesomeIcon icon={faMoneyBills} className="icons" />
              </span>
-            BUDGET<br /><span style={{fontSize: "30px"}}>₦{budget.toFixed(2)}</span>
+            BUDGET<br />
+            <span className="digits">₦{budget.toFixed(2)}</span>
           </p>
         </div>
       </section>
@@ -173,7 +158,28 @@ const HomePage = () => {
               data: Object.values(totals),
             },
           ]
-        }}
+         }}
+          options={{
+    plugins: {
+      legend: {
+        labels: {
+          color: "#f48454",   
+        },
+      },
+    },
+    scales: {
+      x: {
+        ticks: {
+          color: "#f48454",   
+        },
+      },
+      y: {
+        ticks: {
+          color: "#f48454",   
+        },
+      },
+    },
+  }} 
          />
       </div>
     </main>
