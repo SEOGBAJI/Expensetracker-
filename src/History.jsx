@@ -39,7 +39,7 @@ const History = ({ transactions, handleDelete}) => {
                   }}
                   onClick={() => handleDelete(t.id)}
                   >
-                 <FontAwesomeIcon icon={faTrashCan} />
+                 <FontAwesomeIcon icon={faTrashCan} className="icons" />
                 </button>
              </div>
             </li>

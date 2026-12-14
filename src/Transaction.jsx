@@ -2,12 +2,13 @@ import supabase from './supabase-client';
 import { useState } from 'react';
 
 
- const Transaction = ({ transactionData, setTransactionData, onSaved }) => {
+ const Transaction = ({ transactionData, setTransactionData, onSaved, hasBudget, budgetThisMonth }) => {
   const [message, setMessage] = useState("");
   const [loadingForm, setLoadingForm] = useState(''); 
   const emptyForm = { amount: "", use: "", date: "" };
   const [incomeData, setIncomeData] = useState(emptyForm);
   const [expenseData, setExpenseData] = useState(emptyForm);
+  const [budgetAmount, setBudgetAmount] = useState("");
   
 
 
@@ -46,8 +47,21 @@ import { useState } from 'react';
 
 }
 
+const isFirstOfMonth = new Date().getDate() === 1;
+const canSetBudget = !budgetThisMonth && (!hasBudget || isFirstOfMonth);
+
 const handleBudgetSubmit = async (e, type) => {
   e.preventDefault();
+
+  if (!canSetBudget) {
+    setMessage(
+      budgetThisMonth
+        ? 'You already set a budget this month'
+        : 'New budgets can only be set on the 1st of the month'
+    );
+    return;
+  }
+  
   setLoadingForm(type);
   setMessage('');
 
@@ -58,10 +72,10 @@ const handleBudgetSubmit = async (e, type) => {
   }
 
   const { error } = await supabase.from('usertransaction').insert({
-    amount: Number(transactionData.amount),
+    amount: Number(budgetAmount),
     user_id: user.id,
     type: type,
-    date: transactionData.date,
+    date: new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Lagos' }),
   })
   setLoadingForm('');
   if(error) {
@@ -69,13 +83,12 @@ const handleBudgetSubmit = async (e, type) => {
    return;
   }
   setMessage('Budget added successfully');
+  setBudgetAmount('');
+  onSaved();
 
  }
 
- 
-
-
-  return (
+ return (
     <main className="transaction">
       <h1 style={{
          color: "#f4845f",
@@ -213,40 +226,32 @@ const handleBudgetSubmit = async (e, type) => {
             }}>
             Budget Amount</label>
           <input
-            value={transactionData.amount}
+            value={budgetAmount}
             onChange={(e) => 
-               setTransactionData({ ...transactionData, amount: e.target.value })}
+               setBudgetAmount(e.target.value)}
            className="tran-input"
            id="amount"
            type="number" 
            placeholder="amount"
            required
           />
-           <label htmlFor="date" className="t-label" 
-             style={{
-              color: "#f4845f",
-              display: "block"
-             }}>Date</label>
-          <input
-             value={transactionData.date}
-             onChange={(e) => 
-              setTransactionData({ ...transactionData, date: e.target.value })}
-              className="tran-input"
-             id="date"
-             type="date"
-             required
-          />
           <button className="t-btn" style={{
             backgroundColor: '#f48454',
             border: "none",
             borderRadius: "4px"
           }}
-          disabled={loadingForm === "budget"}
+          disabled={loadingForm === "budget" || !canSetBudget}
           type="submit"
           >
             {loadingForm ? "Adding budget" : "Add"}
           </button>
-         
+          {!canSetBudget && (
+           <p style={{ color: "#f48454", fontSize: "11px", paddingTop: "6px" }}>
+             {budgetThisMonth
+             ? 'Budget already set this month'
+             : 'Next budget can be set on the 1st of every month'}
+           </p>
+          )}
         </form>
       </section>
          <p style={{
